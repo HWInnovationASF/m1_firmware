@@ -15,6 +15,7 @@ WEB_GROUP="${WEB_GROUP:-www-data}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-3}"
 YES="${YES:-0}"
 SKIP_SERVICE="${SKIP_SERVICE:-0}"
+SKIP_PLATFORM_INSTALL="${SKIP_PLATFORM_INSTALL:-0}"
 BACKUP_ROOT="${BACKUP_ROOT:-/var/backups/mdbiot}"
 DB_ROOT_PASSWORD="${DB_ROOT_PASSWORD:-Scada@2024}"
 DB_APP_USER="${DB_APP_USER:-meow}"
@@ -185,7 +186,23 @@ configure_sudoers() {
   visudo -cf "$sudoers_file" >/dev/null
 }
 
-install_platform
+report_progress() {
+  if [[ -n "${MDBIOT_PROGRESS_FILE:-}" ]]; then
+    printf '%s\n' "$1" > "$MDBIOT_PROGRESS_FILE"
+  fi
+}
+
+if [[ "$SKIP_PLATFORM_INSTALL" == "1" ]] &&
+   command -v apache2ctl >/dev/null &&
+   command -v mariadb >/dev/null &&
+   command -v python3 >/dev/null &&
+   [[ -f "$HOME_DEST/python/py_multi.py" ]]; then
+  echo "==> Reuse existing platform packages"
+else
+  report_progress platform
+  install_platform
+fi
+report_progress configure
 if ! id "$RUN_USER" >/dev/null 2>&1; then
   echo "==> Create runtime user: $RUN_USER"
   useradd --create-home --shell /bin/bash "$RUN_USER"
@@ -220,6 +237,7 @@ for archive in html.7z python.7z; do
 done
 
 echo "==> Extract packages"
+report_progress extract
 7z x -y "$SOURCE/html.7z" -o"$WORK/html" >/dev/null
 7z x -y "$SOURCE/python.7z" -o"$WORK/python" >/dev/null
 WEB_SOURCE="$WORK/html/html"
@@ -232,6 +250,7 @@ backup_dir="$BACKUP_ROOT/$timestamp"
 mkdir -p "$backup_dir/web" "$backup_dir/python"
 
 echo "==> Backup current configuration: $backup_dir"
+report_progress backup
 [[ -d "$WEB_DEST/meow/config" ]] && cp -a "$WEB_DEST/meow/config" "$backup_dir/web/"
 [[ -d "$WEB_DEST/meow/data" ]] && cp -a "$WEB_DEST/meow/data" "$backup_dir/web/"
 [[ -f "$WEB_DEST/meow/userauth.json" ]] && cp -a "$WEB_DEST/meow/userauth.json" "$backup_dir/web/"
@@ -242,6 +261,7 @@ done
 mkdir -p "$WEB_DEST/meow/config" "$WEB_DEST/meow/data" "$HOME_DEST/python"
 
 echo "==> Update web application (preserve config/data/logs)"
+report_progress web
 rsync -a \
   --exclude='/meow/config/' \
   --exclude='/meow/data/' \
@@ -344,6 +364,7 @@ if [[ ! -f "$WEB_DEST/meow/userauth.json" ]]; then
 fi
 
 echo "==> Update Python application (preserve runtime data/config)"
+report_progress python
 rsync -a \
   --exclude='/VPN/' \
   --exclude='/dlog/' \
@@ -367,6 +388,7 @@ for directory in log_action log_err dlog VPN battery_control_logs log_event; do 
 mkdir -p "$HOME_DEST/python/log_event_audit"
 
 echo "==> Set ownership and safe writable permissions"
+report_progress permissions
 chown -R "$RUN_USER:$WEB_GROUP" "$WEB_DEST/meow/config" "$WEB_DEST/meow/data" "$WEB_DEST/meow"/log_device "$WEB_DEST/meow"/log_err "$WEB_DEST/meow"/dlog "$WEB_DEST/meow"/textfile
 find "$WEB_DEST/meow/config" "$WEB_DEST/meow/data" "$WEB_DEST/meow"/log_device "$WEB_DEST/meow"/log_err "$WEB_DEST/meow"/dlog "$WEB_DEST/meow"/textfile -type d -exec chmod 2775 {} +
 find "$WEB_DEST/meow/config" "$WEB_DEST/meow/data" "$WEB_DEST/meow"/log_device "$WEB_DEST/meow"/log_err "$WEB_DEST/meow"/dlog "$WEB_DEST/meow"/textfile -type f -exec chmod 0664 {} +
@@ -393,6 +415,7 @@ fi
 php -l "$WEB_DEST/meow/index.php" >/dev/null
 python3 -m py_compile "$HOME_DEST/python/py_multi.py"
 
+report_progress services
 if [[ "$SKIP_SERVICE" != "1" ]] && command -v systemctl >/dev/null 2>&1; then
   echo "==> Configure py_multi.service"
   cat > /etc/systemd/system/py_multi.service <<UNIT
