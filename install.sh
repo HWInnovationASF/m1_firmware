@@ -15,7 +15,6 @@ WEB_GROUP="${WEB_GROUP:-www-data}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-3}"
 YES="${YES:-0}"
 SKIP_SERVICE="${SKIP_SERVICE:-0}"
-SKIP_PLATFORM_INSTALL="${SKIP_PLATFORM_INSTALL:-0}"
 BACKUP_ROOT="${BACKUP_ROOT:-/var/backups/mdbiot}"
 DB_ROOT_PASSWORD="${DB_ROOT_PASSWORD:-Scada@2024}"
 DB_APP_USER="${DB_APP_USER:-meow}"
@@ -89,44 +88,23 @@ select_automation_mode() {
 
 select_automation_mode
 
-install_dependencies() {
-  local missing=()
-  command -v git >/dev/null 2>&1 || missing+=(git)
-  command -v 7z >/dev/null 2>&1 || missing+=(p7zip-full)
-  command -v rsync >/dev/null 2>&1 || missing+=(rsync)
-  command -v php >/dev/null 2>&1 || missing+=(php-cli)
-  command -v openssl >/dev/null 2>&1 || missing+=(openssl)
+check_platform() {
+  local missing=() tool
+  for tool in git 7z rsync php openssl apache2ctl mariadb python3 visudo systemctl; do
+    command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
+  done
   if ((${#missing[@]})); then
-    command -v apt-get >/dev/null 2>&1 || { echo "ไม่พบ apt-get สำหรับติดตั้ง: ${missing[*]}" >&2; exit 1; }
-    apt-get update
-    DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing[@]}"
+    printf 'Missing required commands: %s\n' "${missing[*]}" >&2
+    echo "Run sudo bash setup-os.sh before installing M1." >&2
+    exit 1
+  fi
+  if ! systemctl is-active --quiet mariadb.service; then
+    echo "MariaDB is not running. Start mariadb.service or run sudo bash setup-os.sh." >&2
+    exit 1
   fi
 }
 
-install_dependencies
-
-install_platform() {
-  command -v apt-get >/dev/null 2>&1 || { echo "This installer requires Debian/Ubuntu with apt-get" >&2; exit 1; }
-  echo "==> Install Apache, PHP, MariaDB, OpenVPN and system dependencies"
-  apt-get update
-  DEBIAN_FRONTEND=noninteractive apt-get install -y \
-    apache2 mariadb-server php php-cli php-mysql php-ftp php-xml php-mbstring php-curl php-zip phpmyadmin \
-    openvpn network-manager python3 python3-pip python3-tk python3-requests python3-rpi.gpio \
-    git p7zip-full rsync openssl sudo
-
-  phpenmod mysqli
-  systemctl enable --now mariadb.service
-  systemctl enable --now apache2.service
-
-  echo "==> Install Python libraries"
-  local pip_options=(--disable-pip-version-check)
-  if python3 -m pip help install 2>/dev/null | grep -q -- '--break-system-packages'; then
-    pip_options+=(--break-system-packages)
-  fi
-  python3 -m pip install "${pip_options[@]}" \
-    pyserial minimalmodbus pyModbusTCP numpy pycryptodome paho-mqtt psutil \
-    websocket-client rel filelock bacpypes paramiko requests
-}
+check_platform
 
 configure_database() {
   [[ "$DB_ROOT_PASSWORD" =~ ^[A-Za-z0-9@._%+=:-]+$ ]] || { echo "DB_ROOT_PASSWORD contains unsupported characters" >&2; exit 1; }
@@ -193,16 +171,6 @@ report_progress() {
   fi
 }
 
-if [[ "$SKIP_PLATFORM_INSTALL" == "1" ]] &&
-   command -v apache2ctl >/dev/null &&
-   command -v mariadb >/dev/null &&
-   command -v python3 >/dev/null &&
-   [[ -f "$HOME_DEST/python/py_multi.py" ]]; then
-  echo "==> Reuse existing platform packages"
-else
-  report_progress platform
-  install_platform
-fi
 report_progress configure
 if ! id "$RUN_USER" >/dev/null 2>&1; then
   echo "==> Create runtime user: $RUN_USER"

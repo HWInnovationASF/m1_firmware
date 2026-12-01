@@ -3,15 +3,16 @@
 MDBIoT M1 web dashboard, Python runtime, and deploy-first installer for
 Raspberry Pi OS, Debian, Ubuntu, and Windows through WSL2.
 
-The default installation uses an existing web server and database. It does not
-replace or reconfigure Apache, nginx, AppServ, MySQL, or MariaDB.
+OS packages and Python libraries are installed separately by `setup-os.sh`.
+`install.sh` deploys M1 onto the prepared Apache and MariaDB stack.
 
 ## Linux / Raspberry Pi
 
 ```bash
 git clone https://github.com/HWInnovationASF/m1_firmware.git
 cd m1_firmware
-sudo ./m1 install
+sudo bash setup-os.sh  # New machines or missing dependencies only
+sudo bash install.sh
 ```
 
 ## Windows / WSL2
