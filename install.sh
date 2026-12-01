@@ -180,6 +180,7 @@ configure_sudoers() {
     fi
     printf '%s\n' \
       'www-data ALL=(root) NOPASSWD: /usr/bin/nmcli' \
+      'www-data ALL=(root) NOPASSWD: /usr/local/sbin/m1-firmware-update check, /usr/local/sbin/m1-firmware-update install' \
       'www-data ALL=(root) NOPASSWD: /sbin/reboot'
   } > "$sudoers_file"
   chmod 0440 "$sudoers_file"
@@ -416,6 +417,9 @@ php -l "$WEB_DEST/meow/index.php" >/dev/null
 python3 -m py_compile "$HOME_DEST/python/py_multi.py"
 
 report_progress services
+if [[ -f "$SOURCE/m1-firmware-update" ]]; then
+  install -m 0755 "$SOURCE/m1-firmware-update" /usr/local/sbin/m1-firmware-update
+fi
 if [[ "$SKIP_SERVICE" != "1" ]] && command -v systemctl >/dev/null 2>&1; then
   echo "==> Configure py_multi.service"
   cat > /etc/systemd/system/py_multi.service <<UNIT

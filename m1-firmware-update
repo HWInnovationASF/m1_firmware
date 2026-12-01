@@ -2,4 +2,8 @@
 set -Eeuo pipefail
 ACTION="${1:-status}"
 case "$ACTION" in check|install|status) ;; *) echo "Unsupported firmware action" >&2; exit 2;; esac
+if [[ "$ACTION" == "install" ]]; then
+  exec /usr/bin/systemd-run --unit=m1-firmware-install --collect --quiet \
+    /usr/bin/python3 /home/mdbcare/python/firmware_update_manager.py install
+fi
 exec /usr/bin/python3 /home/mdbcare/python/firmware_update_manager.py "$ACTION"
