@@ -89,6 +89,10 @@ select_automation_mode() {
 select_automation_mode
 
 check_platform() {
+  if [[ "$WEB_DEST" != "/var/www/html" || "$HOME_DEST" != "/home/mdbcare" || "$RUN_USER" != "mdbcare" ]]; then
+    echo "This M1 bundle requires /var/www/html/meow and /home/mdbcare/python." >&2
+    exit 1
+  fi
   local missing=() tool
   for tool in git 7z rsync php openssl apache2ctl mariadb python3 visudo systemctl; do
     command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
@@ -100,6 +104,11 @@ check_platform() {
   fi
   if ! systemctl is-active --quiet mariadb.service; then
     echo "MariaDB is not running. Start mariadb.service or run sudo bash setup-os.sh." >&2
+    exit 1
+  fi
+  if ! php -r 'exit(extension_loaded("openssl") && extension_loaded("mysqli") ? 0 : 1);' ||
+     ! /usr/bin/python3 -c 'import filelock, serial, minimalmodbus, pyModbusTCP, numpy, Crypto, paho.mqtt.client, psutil, websocket, rel, bacpypes, paramiko, requests'; then
+    echo "M1 runtime dependencies are incomplete. Run sudo bash setup-os.sh." >&2
     exit 1
   fi
 }
@@ -141,7 +150,6 @@ SQL
 configure_apache() {
   echo "==> Configure Apache web root"
   mkdir -p "$WEB_DEST/meow"
-  rm -f -- "$WEB_DEST/index.html"
   if [[ ! -e "$WEB_DEST/meow/phpmyadmin" ]]; then
     ln -s /usr/share/phpmyadmin "$WEB_DEST/meow/phpmyadmin"
   fi
@@ -183,10 +191,6 @@ if ! getent group "$WEB_GROUP" >/dev/null 2>&1; then
   exit 1
 fi
 usermod -aG "$WEB_GROUP" "$RUN_USER"
-configure_database
-configure_apache
-configure_sudoers
-
 if [[ -n "$SOURCE_DIR" ]]; then
   SOURCE_DIR="$(readlink -f "$SOURCE_DIR")"
   [[ -d "$SOURCE_DIR" ]] || { echo "ไม่พบ SOURCE_DIR: $SOURCE_DIR" >&2; exit 1; }
@@ -199,6 +203,11 @@ else
   git clone --depth 1 "$REPO" "$WORK/repository"
   SOURCE="$WORK/repository"
 fi
+
+DEFAULTS="$SOURCE/installer-defaults"
+for file in rgl.json detail_rgl.json parameter_list.json; do
+  [[ -s "$DEFAULTS/$file" ]] || { echo "Missing installer-defaults/$file. Use the complete M1 bundle." >&2; exit 1; }
+done
 
 for archive in html.7z python.7z; do
   [[ -f "$SOURCE/$archive" ]] || { echo "ไม่พบ $archive ใน $SOURCE" >&2; exit 1; }
@@ -213,6 +222,10 @@ WEB_SOURCE="$WORK/html/html"
 PY_SOURCE="$WORK/python/python"
 [[ -d "$WEB_SOURCE/meow" ]] || { echo "html.7z ไม่มีโครงสร้าง html/meow" >&2; exit 1; }
 [[ -f "$PY_SOURCE/py_multi.py" ]] || { echo "python.7z ไม่มี python/py_multi.py" >&2; exit 1; }
+
+configure_database
+configure_apache
+configure_sudoers
 
 timestamp="$(date +%Y%m%d_%H%M%S)"
 backup_dir="$BACKUP_ROOT/$timestamp"
@@ -258,6 +271,16 @@ for file in \
   seed_web "$file"
 done
 
+# Create site-neutral files only when the site has no existing configuration.
+for file in config/dvl.json config/cml.json data/mcf_default.json data/mcf_network.json; do
+  if [[ ! -e "$WEB_DEST/meow/$file" ]]; then
+    printf '{}\n' > "$WEB_DEST/meow/$file"
+  fi
+done
+if [[ ! -e "$WEB_DEST/meow/config/parameter_list.json" ]]; then
+  install -m 0664 "$DEFAULTS/parameter_list.json" "$WEB_DEST/meow/config/parameter_list.json"
+fi
+
 # Apply only the explicitly selected mode. "preserve" leaves an existing
 # machine untouched. A fresh/non-interactive installation defaults to "off".
 if [[ "$AUTOMATION_MODE" != "preserve" && -f "$WEB_DEST/meow/config/automation_control.json" ]]; then
@@ -288,27 +311,20 @@ if [[ "$AUTOMATION_MODE" == "preserve" ]]; then
   echo "==> Preserve current Automation mode"
 fi
 
-if [[ -f "$WEB_SOURCE/meow/config/rgl.json" && -f "$WEB_DEST/meow/config/rgl.json" ]]; then
-  echo "==> Merge register library"
+for file in rgl.json detail_rgl.json; do
+  echo "==> Seed model library: $file"
   php -r '
     [$script,$existing,$firmware,$output]=$argv;
-    $current=json_decode(@file_get_contents($existing),true);
-    $incoming=json_decode(@file_get_contents($firmware),true);
-    if(!is_array($current)||!is_array($incoming)){fwrite(STDERR,"Invalid rgl.json\n");exit(1);}
-    foreach($incoming as $model=>$registers){
-      if(!isset($current[$model])){$current[$model]=$registers;continue;}
-      $count=function($value) use (&$count){
-        if(!is_array($value))return 0;
-        $total=0;foreach($value as $item)$total+=is_array($item)&&isset($item["name"])?1:$count($item);
-        return $total;
-      };
-      if($count($registers)>=$count($current[$model]))$current[$model]=$registers;
+    $current=is_file($existing) ? json_decode(file_get_contents($existing)) : (object)[];
+    $incoming=json_decode(file_get_contents($firmware));
+    if((!is_object($current)&&$current!==[])||!is_object($incoming)||!(array)$incoming){
+      fwrite(STDERR,"Invalid model library; existing file preserved: ".$existing."\n");exit(1);
     }
-    $json=json_encode($current,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+    $json=json_encode((object)((array)$current+(array)$incoming),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
     if($json===false||file_put_contents($output,$json)===false)exit(1);
-  ' "$WEB_DEST/meow/config/rgl.json" "$WEB_SOURCE/meow/config/rgl.json" "$WORK/rgl.json"
-  install -m 0664 "$WORK/rgl.json" "$WEB_DEST/meow/config/rgl.json"
-fi
+  ' "$WEB_DEST/meow/config/$file" "$DEFAULTS/$file" "$WORK/$file"
+  install -m 0664 "$WORK/$file" "$WEB_DEST/meow/config/$file"
+done
 
 if [[ ! -f "$WEB_DEST/meow/userauth.json" && -f "$WEB_SOURCE/meow/userauth.json" ]]; then
   echo "==> Install bundled user authentication"
@@ -426,6 +442,9 @@ php -l "$WEB_DEST/meow/index.php" >/dev/null
 python3 -m py_compile "$HOME_DEST/python/py_multi.py"
 
 report_progress services
+if [[ -f "$SOURCE/m1" ]]; then
+  install -m 0755 "$SOURCE/m1" /usr/local/bin/m1
+fi
 if [[ -f "$SOURCE/m1-firmware-update" ]]; then
   install -m 0755 "$SOURCE/m1-firmware-update" /usr/local/sbin/m1-firmware-update
 fi
@@ -451,14 +470,18 @@ RestartSec=5
 WantedBy=multi-user.target
 UNIT
   systemctl daemon-reload
-  systemctl enable py_multi.service
-  systemctl restart py_multi.service
-  systemctl is-active --quiet py_multi.service || { systemctl status py_multi.service --no-pager; exit 1; }
+  if php -r '$d=json_decode(file_get_contents($argv[1]),true); exit(trim((string)($d["deviceSN"]??"")) === "" ? 1 : 0);' "$WEB_DEST/meow/data/mcf_default.json"; then
+    systemctl enable py_multi.service
+    systemctl restart py_multi.service
+    systemctl is-active --quiet py_multi.service || { systemctl status py_multi.service --no-pager; exit 1; }
+  else
+    echo "M1 web is ready. Configure the assigned Device SN before enabling py_multi.service."
+  fi
 fi
 
 if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files apache2.service >/dev/null 2>&1; then
   systemctl enable apache2.service >/dev/null 2>&1 || true
-  systemctl restart apache2.service
+  systemctl reload-or-restart apache2.service
 fi
 
 if ((KEEP_BACKUPS == 0)); then

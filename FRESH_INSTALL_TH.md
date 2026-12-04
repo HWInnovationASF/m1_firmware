@@ -18,6 +18,13 @@ sudo bash setup-os.sh
 sudo bash install.sh
 ```
 
-เปิดหน้าเว็บที่ `http://IP-ADDRESS/` และตรวจบริการด้วย `systemctl status apache2 mariadb py_multi --no-pager`
+เปิดหน้าเว็บที่ `http://IP-ADDRESS/` รายการ Model List จะมีข้อมูลตั้งต้น ให้ตั้ง Device SN จริงในหน้า Communication และตั้งอุปกรณ์หน้างาน จากนั้นเปิดบริการเก็บข้อมูล
+
+```bash
+sudo systemctl enable --now py_multi.service
+systemctl status apache2 mariadb py_multi --no-pager
+```
+
+ถ้าคัดลอกชุดติดตั้งไปใช้แบบออฟไลน์ ให้คัดลอกโฟลเดอร์ `installer-defaults/` ไปพร้อมสคริปต์และไฟล์ `.7z`
 
 เครื่อง M1 เดิมให้ใช้หน้า Firmware Update หรือรัน `install.sh` จากแพ็กเกจใหม่ การเตรียมแพ็กเกจระบบเป็นงานแยกต่างหาก

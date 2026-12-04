@@ -8,7 +8,7 @@ SELF_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 INSTALLER_DIR="${M1_INSTALLER_DIR:-}"
 
 has_installer_bundle() {
-  [[ -f "$1/install.sh" && -f "$1/html.7z" && -f "$1/python.7z" ]]
+  [[ -f "$1/install.sh" && -f "$1/html.7z" && -f "$1/python.7z" && -f "$1/installer-defaults/rgl.json" ]]
 }
 
 if [[ -z "$INSTALLER_DIR" ]]; then
@@ -51,8 +51,8 @@ case "$COMMAND" in
 Usage: m1 {install|update|status|restart|log|logs [N]|version}
 
 Examples:
-  sudo m1 install --deploy-only --web-dir /var/www/html --python-dir /home/mdbcare/python
-  sudo m1 install --full --web-server nginx --database mariadb
+  sudo bash setup-os.sh  # On new machines only
+  sudo m1 install       # Run from the firmware bundle
   m1 status
   m1 log                 # Follow live service log (Ctrl+C to stop)
   m1 logs 100            # Show the latest 100 service log lines

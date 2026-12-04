@@ -13,18 +13,19 @@ apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y \
   apache2 mariadb-server php php-cli php-mysql php-ftp php-xml php-mbstring php-curl php-zip phpmyadmin \
   openvpn network-manager python3 python3-pip python3-tk python3-requests python3-rpi.gpio \
-  git p7zip-full rsync openssl sudo
+  git p7zip-full rsync openssl sudo python3-filelock
 
 phpenmod mysqli
 systemctl enable --now mariadb.service
 systemctl enable --now apache2.service
 
 echo "==> Install Python libraries"
-local pip_options=(--disable-pip-version-check)
-if python3 -m pip help install 2>/dev/null | grep -q -- '--break-system-packages'; then
+pip_options=(--disable-pip-version-check)
+pip_help="$(/usr/bin/python3 -m pip help install)"
+if [[ "$pip_help" == *--break-system-packages* ]]; then
   pip_options+=(--break-system-packages)
 fi
-python3 -m pip install "${pip_options[@]}" \
+/usr/bin/python3 -m pip install "${pip_options[@]}" \
   pyserial minimalmodbus pyModbusTCP numpy pycryptodome paho-mqtt psutil \
   websocket-client rel filelock bacpypes paramiko requests
 

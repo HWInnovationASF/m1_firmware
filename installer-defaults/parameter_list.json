@@ -1,0 +1,990 @@
+[
+  {
+    "ID": 1,
+    "Order": 1,
+    "Parameter": "e_p",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active Energy",
+      "NameShort": "energy_active",
+      "Unit": "kWh",
+      "Icon": "assets/img/icon/Thunder.png",
+      "Category": "Energy"
+    }
+  },
+  {
+    "ID": 2,
+    "Order": 2,
+    "Parameter": "e_s",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Apparent Energy",
+      "NameShort": "energy_apparent",
+      "Unit": "kVAh",
+      "Icon": "assets/img/icon/Thunder.png",
+      "Category": "Energy"
+    }
+  },
+  {
+    "ID": 3,
+    "Order": 3,
+    "Parameter": "e_q",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Reactive Energy",
+      "NameShort": "energy_reactive",
+      "Unit": "kVarh",
+      "Icon": "assets/img/icon/Thunder.png",
+      "Category": "Energy"
+    }
+  },
+  {
+    "ID": 4,
+    "Order": 4,
+    "Parameter": "f",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Frequency",
+      "NameShort": "frequency",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 5,
+    "Order": 5,
+    "Parameter": "h_i_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic IA",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicI.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 6,
+    "Order": 6,
+    "Parameter": "h_i_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic IB",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicI.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 7,
+    "Order": 7,
+    "Parameter": "h_i_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic IC",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicI.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 8,
+    "Order": 8,
+    "Parameter": "h_i_n",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic IN",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicI.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 9,
+    "Order": 9,
+    "Parameter": "h_v_ab",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic VA-B",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicV.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 10,
+    "Order": 10,
+    "Parameter": "h_v_bc",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic VB-C",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicV.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 11,
+    "Order": 11,
+    "Parameter": "h_v_ca",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Harmonic VC-A",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/HarmonicV.png",
+      "Category": "Harmonics"
+    }
+  },
+  {
+    "ID": 12,
+    "Order": 12,
+    "Parameter": "i_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current A",
+      "NameShort": "I-A",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 13,
+    "Order": 13,
+    "Parameter": "i_avg",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current Avg",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 14,
+    "Order": 14,
+    "Parameter": "i_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current B",
+      "NameShort": "I-B",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 15,
+    "Order": 15,
+    "Parameter": "i_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current C",
+      "NameShort": "I-C",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 16,
+    "Order": 16,
+    "Parameter": "i_n",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current N",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 17,
+    "Order": 17,
+    "Parameter": "imax_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current MAX A",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 18,
+    "Order": 18,
+    "Parameter": "imax_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current MAX B",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 19,
+    "Order": 19,
+    "Parameter": "imax_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current MAX C",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 20,
+    "Order": 20,
+    "Parameter": "p_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active Power A",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 21,
+    "Order": 21,
+    "Parameter": "p_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active Power B",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 22,
+    "Order": 22,
+    "Parameter": "p_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active Power C",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 23,
+    "Order": 23,
+    "Parameter": "p_t",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active Power Total",
+      "NameShort": "kW",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 24,
+    "Order": 24,
+    "Parameter": "pf_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Power Factor A",
+      "NameShort": "",
+      "Unit": "",
+      "Icon": "assets/img/icon/PF.png",
+      "Category": "Power Factor"
+    }
+  },
+  {
+    "ID": 25,
+    "Order": 25,
+    "Parameter": "pf_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Power Factor B",
+      "NameShort": "",
+      "Unit": "",
+      "Icon": "assets/img/icon/PF.png",
+      "Category": "Power Factor"
+    }
+  },
+  {
+    "ID": 26,
+    "Order": 26,
+    "Parameter": "pf_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Power Factor C",
+      "NameShort": "",
+      "Unit": "",
+      "Icon": "assets/img/icon/PF.png",
+      "Category": "Power Factor"
+    }
+  },
+  {
+    "ID": 27,
+    "Order": 27,
+    "Parameter": "pf_t",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Power Factor Total",
+      "NameShort": "PF",
+      "Unit": "",
+      "Icon": "assets/img/icon/PF.png",
+      "Category": "Power Factor"
+    }
+  },
+  {
+    "ID": 28,
+    "Order": 28,
+    "Parameter": "q_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Reactive Power A",
+      "NameShort": "",
+      "Unit": "kVar",
+      "Icon": "assets/img/icon/Q.png",
+      "Category": "Reactive Power"
+    }
+  },
+  {
+    "ID": 29,
+    "Order": 29,
+    "Parameter": "q_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Reactive Power B",
+      "NameShort": "",
+      "Unit": "kVar",
+      "Icon": "assets/img/icon/Q.png",
+      "Category": "Reactive Power"
+    }
+  },
+  {
+    "ID": 30,
+    "Order": 30,
+    "Parameter": "q_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Reactive Power C",
+      "NameShort": "",
+      "Unit": "kVar",
+      "Icon": "assets/img/icon/Q.png",
+      "Category": "Reactive Power"
+    }
+  },
+  {
+    "ID": 31,
+    "Order": 31,
+    "Parameter": "q_t",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Reactive Power Total",
+      "NameShort": "",
+      "Unit": "kVar",
+      "Icon": "assets/img/icon/Q.png",
+      "Category": "Reactive Power"
+    }
+  },
+  {
+    "ID": 32,
+    "Order": 32,
+    "Parameter": "s_a",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Apparent Power A",
+      "NameShort": "",
+      "Unit": "kVA",
+      "Icon": "assets/img/icon/S.png",
+      "Category": "Apparent Power"
+    }
+  },
+  {
+    "ID": 33,
+    "Order": 33,
+    "Parameter": "s_b",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Apparent Power B",
+      "NameShort": "",
+      "Unit": "kVA",
+      "Icon": "assets/img/icon/S.png",
+      "Category": "Apparent Power"
+    }
+  },
+  {
+    "ID": 34,
+    "Order": 34,
+    "Parameter": "s_c",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Apparent Power C",
+      "NameShort": "",
+      "Unit": "kVA",
+      "Icon": "assets/img/icon/S.png",
+      "Category": "Apparent Power"
+    }
+  },
+  {
+    "ID": 35,
+    "Order": 35,
+    "Parameter": "s_t",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Apparent Power Total",
+      "NameShort": "",
+      "Unit": "kVA",
+      "Icon": "assets/img/icon/S.png",
+      "Category": "Apparent Power"
+    }
+  },
+  {
+    "ID": 36,
+    "Order": 36,
+    "Parameter": "v_ab",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage A-B",
+      "NameShort": "V-AB",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 37,
+    "Order": 37,
+    "Parameter": "v_an",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage A-N",
+      "NameShort": "V-AN",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 38,
+    "Order": 38,
+    "Parameter": "v_bc",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage B-C",
+      "NameShort": "V-BC",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 39,
+    "Order": 39,
+    "Parameter": "v_bn",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage B-N",
+      "NameShort": "V-BN",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 40,
+    "Order": 40,
+    "Parameter": "v_ca",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage C-A",
+      "NameShort": "V-CA",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 41,
+    "Order": 41,
+    "Parameter": "v_cn",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Voltage C-N",
+      "NameShort": "V-CN",
+      "Unit": "V",
+      "Icon": "assets/img/icon/V.png",
+      "Category": "Voltage"
+    }
+  },
+  {
+    "ID": 42,
+    "Order": 42,
+    "Parameter": "spd",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "motor speed",
+      "NameShort": "",
+      "Unit": "m/min",
+      "Icon": "",
+      "Category": "Motor"
+    }
+  },
+  {
+    "ID": 43,
+    "Order": 43,
+    "Parameter": "f_1",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 1",
+      "NameShort": "freequency_1",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 44,
+    "Order": 44,
+    "Parameter": "f_2",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 2",
+      "NameShort": "freequency_2",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 45,
+    "Order": 45,
+    "Parameter": "f_3",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 3",
+      "NameShort": "freequency_3",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 46,
+    "Order": 46,
+    "Parameter": "f_4",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 4",
+      "NameShort": "freequency_4",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 47,
+    "Order": 47,
+    "Parameter": "f_5",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 5",
+      "NameShort": "freequency_5",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 48,
+    "Order": 48,
+    "Parameter": "f_6",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 6",
+      "NameShort": "freequency_6",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 49,
+    "Order": 49,
+    "Parameter": "f_7",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 7",
+      "NameShort": "freequency_7",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 50,
+    "Order": 50,
+    "Parameter": "f_8",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Freequency pump 8",
+      "NameShort": "freequency_8",
+      "Unit": "Hz",
+      "Icon": "assets/img/icon/Frequency.png",
+      "Category": "Frequency"
+    }
+  },
+  {
+    "ID": 51,
+    "Order": 51,
+    "Parameter": "i_1",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 1",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 52,
+    "Order": 52,
+    "Parameter": "i_2",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 2",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 53,
+    "Order": 53,
+    "Parameter": "i_3",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 3",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 54,
+    "Order": 54,
+    "Parameter": "i_4",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 4",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 55,
+    "Order": 55,
+    "Parameter": "i_5",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 5",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 56,
+    "Order": 56,
+    "Parameter": "i_6",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 6",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 57,
+    "Order": 57,
+    "Parameter": "i_7",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 7",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 58,
+    "Order": 58,
+    "Parameter": "i_8",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Current pump 8",
+      "NameShort": "",
+      "Unit": "A",
+      "Icon": "assets/img/icon/I.png",
+      "Category": "Current"
+    }
+  },
+  {
+    "ID": 59,
+    "Order": 59,
+    "Parameter": "p_1",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 1",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 60,
+    "Order": 60,
+    "Parameter": "p_2",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 2",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 61,
+    "Order": 61,
+    "Parameter": "p_3",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 3",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 62,
+    "Order": 62,
+    "Parameter": "p_4",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 4",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 63,
+    "Order": 63,
+    "Parameter": "p_5",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 5",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 64,
+    "Order": 64,
+    "Parameter": "p_6",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 6",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 65,
+    "Order": 65,
+    "Parameter": "p_7",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 7",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 66,
+    "Order": 66,
+    "Parameter": "p_8",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Active power pump 8",
+      "NameShort": "",
+      "Unit": "kW",
+      "Icon": "assets/img/icon/P.png",
+      "Category": "Active Power"
+    }
+  },
+  {
+    "ID": 67,
+    "Order": 67,
+    "Parameter": "temperature",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Temperature",
+      "NameShort": "Temp",
+      "Unit": "°C",
+      "Icon": "assets/img/icon/temperature_1779348935_6512.png",
+      "Category": "Environment"
+    }
+  },
+  {
+    "ID": 68,
+    "Order": 68,
+    "Parameter": "humidity",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Humidity",
+      "NameShort": "",
+      "Unit": "%",
+      "Icon": "assets/img/icon/icon-Humidity-01_0.png",
+      "Category": "Environment"
+    }
+  },
+  {
+    "ID": 69,
+    "Order": 69,
+    "Parameter": "smoke",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Smoke",
+      "NameShort": "",
+      "Unit": "",
+      "Icon": "assets/img/icon/Smoke.png",
+      "Category": "Safety & Status"
+    }
+  },
+  {
+    "ID": 70,
+    "Order": 70,
+    "Parameter": "temp1",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "High Temp",
+      "NameShort": "",
+      "Unit": "°C",
+      "Icon": "assets/img/icon/icon-ambient-01_0.png",
+      "Category": "Environment"
+    }
+  },
+  {
+    "ID": 71,
+    "Order": 71,
+    "Parameter": "temp2",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Ambient",
+      "NameShort": "",
+      "Unit": "°C",
+      "Icon": "assets/img/icon/icon-ambient-01_0.png",
+      "Category": "Environment"
+    }
+  },
+  {
+    "ID": 72,
+    "Order": 72,
+    "Parameter": "motion",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Motion",
+      "NameShort": "",
+      "Unit": "",
+      "Icon": "assets/img/icon/Motion.png",
+      "Category": "Safety & Status"
+    }
+  },
+  {
+    "ID": 73,
+    "Order": 73,
+    "Parameter": "tamper",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Cabinet Door Open Sensor",
+      "NameShort": "Door",
+      "Unit": "",
+      "Icon": "assets/img/icon/Tamper.png",
+      "Category": "Safety & Status"
+    }
+  },
+  {
+    "ID": 74,
+    "Order": 74,
+    "Parameter": "humidity2",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Humidity2",
+      "NameShort": "humidity",
+      "Unit": "%",
+      "Icon": "assets/img/icon/icon-Humidity-01_0.png",
+      "Category": "Environment"
+    }
+  },
+  {
+    "ID": 75,
+    "Order": 75,
+    "Parameter": "error",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Error",
+      "NameShort": "error",
+      "Unit": "",
+      "Icon": "assets/img/icon/Thunder.png",
+      "Category": "Safety & Status"
+    }
+  },
+  {
+    "ID": 76,
+    "Order": 76,
+    "Parameter": "hm",
+    "Info": "{}",
+    "InfoData": {
+      "Name": "Humidity",
+      "NameShort": "Humidity",
+      "Unit": "%",
+      "Icon": "assets/img/icon/icon-Humidity-01_0.png",
+      "Category": "Environment"
+    }
+  }
+]

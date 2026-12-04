@@ -1,0 +1,2574 @@
+{
+  "dirisq800": {
+    "holding": {
+      "45056": {
+        "name": "v_an",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45058": {
+        "name": "v_bn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45060": {
+        "name": "v_cn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45064": {
+        "name": "v_ab",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45066": {
+        "name": "v_bc",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45068": {
+        "name": "v_ca",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45088": {
+        "name": "i_a",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45090": {
+        "name": "i_b",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45092": {
+        "name": "i_c",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45094": {
+        "name": "i_avg",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45116": {
+        "name": "p_t",
+        "type": "Float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.000001"
+      },
+      "45124": {
+        "name": "q_t",
+        "type": "Float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "0.000001"
+      },
+      "45132": {
+        "name": "s_t",
+        "type": "Float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.000001"
+      },
+      "45140": {
+        "name": "pf_t",
+        "type": "Float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "45174": {
+        "name": "f",
+        "type": "Float32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "50432": {
+        "name": "e_p",
+        "type": "Float32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "0.0001"
+      },
+      "50434": {
+        "name": "e_q",
+        "type": "Float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "0.0001"
+      },
+      "50436": {
+        "name": "e_s",
+        "type": "Float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.0001"
+      }
+    }
+  },
+  "pm2230": {
+    "holding": {
+      "2999": {
+        "name": "i_a",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3001": {
+        "name": "i_b",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3003": {
+        "name": "i_c",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3005": {
+        "name": "i_n",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3009": {
+        "name": "i_avg",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3019": {
+        "name": "v_ab",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3021": {
+        "name": "v_bc",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3023": {
+        "name": "v_ca",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3027": {
+        "name": "v_an",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3029": {
+        "name": "v_bn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3031": {
+        "name": "v_cn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3059": {
+        "name": "p_t",
+        "type": "Float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3083": {
+        "name": "pf_t",
+        "type": "Float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3109": {
+        "name": "f",
+        "type": "Float32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3205": {
+        "name": "e_p",
+        "type": "Long unsign32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "3221": {
+        "name": "e_q",
+        "type": "Long unsign32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "3237": {
+        "name": "e_s",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.001"
+      }
+    }
+  },
+  "pm2200": {
+    "holding": {
+      "2999": {
+        "name": "i_a",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3001": {
+        "name": "i_b",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3003": {
+        "name": "i_c",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3005": {
+        "name": "i_n",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3009": {
+        "name": "i_avg",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3019": {
+        "name": "v_ab",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3021": {
+        "name": "v_bc",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3023": {
+        "name": "v_ca",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3027": {
+        "name": "v_an",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3029": {
+        "name": "v_bn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3031": {
+        "name": "v_cn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3053": {
+        "name": "p_a",
+        "type": "float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3055": {
+        "name": "p_b",
+        "type": "float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3057": {
+        "name": "p_c",
+        "type": "float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3059": {
+        "name": "p_t",
+        "type": "Float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3061": {
+        "name": "q_a",
+        "type": "float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3063": {
+        "name": "q_b",
+        "type": "float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3065": {
+        "name": "q_c",
+        "type": "float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3067": {
+        "name": "q_t",
+        "type": "float32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3069": {
+        "name": "s_a",
+        "type": "float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3071": {
+        "name": "s_b",
+        "type": "float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3073": {
+        "name": "s_c",
+        "type": "float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3075": {
+        "name": "s_t",
+        "type": "float32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3077": {
+        "name": "pf_a",
+        "type": "float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3079": {
+        "name": "pf_b",
+        "type": "float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3081": {
+        "name": "pf_c",
+        "type": "float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3083": {
+        "name": "pf_t",
+        "type": "Float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3109": {
+        "name": "f",
+        "type": "Float32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3203": {
+        "name": "e_p",
+        "type": "long unsign64",
+        "unit": "kWh",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "3219": {
+        "name": "e_q",
+        "type": "long unsign64",
+        "unit": "kVar",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "3235": {
+        "name": "e_s",
+        "type": "long unsign64",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "21299": {
+        "name": "h_i_a",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21301": {
+        "name": "h_i_b",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21303": {
+        "name": "h_i_c",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21305": {
+        "name": "h_i_n",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21321": {
+        "name": "h_v_ab",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21323": {
+        "name": "h_v_bc",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "21325": {
+        "name": "h_v_ca",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      }
+    }
+  },
+  "pm710": {
+    "holding": {
+      "3999": {
+        "name": "e_p",
+        "type": "long unsign32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "4001": {
+        "name": "e_s",
+        "type": "long unsign32",
+        "unit": "kVAh",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4003": {
+        "name": "e_q",
+        "type": "long unsign32",
+        "unit": "kVARh",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4005": {
+        "name": "p_t",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4006": {
+        "name": "s_t",
+        "type": "int sign16",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4007": {
+        "name": "q_t",
+        "type": "int sign16",
+        "unit": "kAVAR",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4008": {
+        "name": "pf_t",
+        "type": "int sign16",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "0.0001"
+      },
+      "4011": {
+        "name": "i_avg",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "4012": {
+        "name": "f",
+        "type": "int sign16",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "4019": {
+        "name": "i_a",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4020": {
+        "name": "i_b",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4021": {
+        "name": "i_c",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4022": {
+        "name": "i_n",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4029": {
+        "name": "v_ab",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4030": {
+        "name": "v_bc",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4031": {
+        "name": "v_ca",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4032": {
+        "name": "v_an",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4033": {
+        "name": "v_bn",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "4034": {
+        "name": "v_cn",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      }
+    }
+  },
+  "cvm_nrg96": {
+    "holding": {
+      "0": {
+        "name": "v_an",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "2": {
+        "name": "i_a",
+        "type": "Long unsign32",
+        "unit": "A",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "10": {
+        "name": "v_bn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "12": {
+        "name": "i_b",
+        "type": "Long unsign32",
+        "unit": "A",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "20": {
+        "name": "v_cn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "22": {
+        "name": "i_c",
+        "type": "Long unsign32",
+        "unit": "A",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "30": {
+        "name": "p_t",
+        "type": "Long sign32",
+        "unit": "kW",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "38": {
+        "name": "pf_t",
+        "type": "Long sign32",
+        "unit": "",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40": {
+        "name": "f",
+        "type": "Long unsign32",
+        "unit": "Hz",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "42": {
+        "name": "v_ab",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "44": {
+        "name": "v_bc",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "46": {
+        "name": "v_ca",
+        "type": "Long unsign32",
+        "unit": "V",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "60": {
+        "name": "e_p",
+        "type": "Long unsign32",
+        "unit": "kWH",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "70": {
+        "name": "i_avg",
+        "type": "Long unsign32",
+        "unit": "A",
+        "offset": "1",
+        "decimal": "3",
+        "multiply": "0.001"
+      }
+    }
+  },
+  "pm5350": {
+    "holding": {
+      "2999": {
+        "name": "i_a",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3001": {
+        "name": "i_b",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3003": {
+        "name": "i_c",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3005": {
+        "name": "i_n",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3009": {
+        "name": "i_avg",
+        "type": "Float32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3019": {
+        "name": "v_ab",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3021": {
+        "name": "v_bc",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3023": {
+        "name": "v_ca",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3027": {
+        "name": "v_an",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3029": {
+        "name": "v_bn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3031": {
+        "name": "v_cn",
+        "type": "Float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3059": {
+        "name": "p_t",
+        "type": "Float32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3083": {
+        "name": "pf_t",
+        "type": "Float32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3109": {
+        "name": "f",
+        "type": "Float32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "3203": {
+        "name": "e_p",
+        "type": "long unsign64",
+        "unit": "WH",
+        "decimal": "3",
+        "multiply": "0.001"
+      }
+    }
+  },
+  "a30": {
+    "holding": {
+      "768": {
+        "name": "i_a",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "770": {
+        "name": "i_b",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "772": {
+        "name": "i_c",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "774": {
+        "name": "i_n",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "776": {
+        "name": "v_ab",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "778": {
+        "name": "v_bc",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "780": {
+        "name": "v_ca",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "782": {
+        "name": "v_an",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "784": {
+        "name": "v_bn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "786": {
+        "name": "v_cn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "788": {
+        "name": "f",
+        "type": "Long unsign32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "790": {
+        "name": "p_t",
+        "type": "Long sign32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "792": {
+        "name": "q_t",
+        "type": "Long unsign32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "794": {
+        "name": "s_t",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "796": {
+        "name": "pf_t",
+        "type": "Long sign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "822": {
+        "name": "i_avg",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "856": {
+        "name": "e_p",
+        "type": "Long unsign32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "858": {
+        "name": "e_q",
+        "type": "Long unsign32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "860": {
+        "name": "e_s",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      }
+    }
+  },
+  "a40": {
+    "holding": {
+      "768": {
+        "name": "i_a",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "770": {
+        "name": "i_b",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "772": {
+        "name": "i_c",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "774": {
+        "name": "i_n",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "776": {
+        "name": "v_ab",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "778": {
+        "name": "v_bc",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "780": {
+        "name": "v_ca",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "782": {
+        "name": "v_an",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "784": {
+        "name": "v_bn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "786": {
+        "name": "v_cn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "788": {
+        "name": "f",
+        "type": "Long unsign32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "790": {
+        "name": "p_t",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "792": {
+        "name": "q_t",
+        "type": "long sign32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "794": {
+        "name": "s_t",
+        "type": "long sign32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "796": {
+        "name": "pf_t",
+        "type": "long sign32",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "822": {
+        "name": "i_avg",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "856": {
+        "name": "e_p",
+        "type": "Long unsign32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "858": {
+        "name": "e_q",
+        "type": "Long unsign32",
+        "unit": "kVAR",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "860": {
+        "name": "e_s",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "3",
+        "multiply": "1"
+      }
+    }
+  },
+  "pvs100": {
+    "holding": {
+      "40073": {
+        "name": "i_grid_a",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40074": {
+        "name": "i_grid_b",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40075": {
+        "name": "i_grid_c",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40077": {
+        "name": "v_grid_ab",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40078": {
+        "name": "v_grid_bc",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40079": {
+        "name": "v_grid_ca",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40080": {
+        "name": "v_grid_a",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40081": {
+        "name": "v_grid_b",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40082": {
+        "name": "v_grid_c",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "40084": {
+        "name": "p_out",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40086": {
+        "name": "f",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40088": {
+        "name": "s_t",
+        "type": "int sign16",
+        "unit": "VA",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40090": {
+        "name": "q_grid",
+        "type": "int sign16",
+        "unit": "VAR",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40092": {
+        "name": "pf_t",
+        "type": "int sign16",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "0.0001"
+      },
+      "40094": {
+        "name": "e_p",
+        "type": "long unsign32",
+        "unit": "kWH",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40101": {
+        "name": "p_in",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40152": {
+        "name": "p_max",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40232": {
+        "name": "conn_grid",
+        "type": "int unsign16",
+        "unit": "",
+        "decimal": "1",
+        "multiply": "1"
+      },
+      "41123": {
+        "name": "i_dc_1",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41124": {
+        "name": "v_dc_1",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41125": {
+        "name": "p_dc_1",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41143": {
+        "name": "i_dc_2",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41144": {
+        "name": "v_dc_2",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41145": {
+        "name": "p_dc_2",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41163": {
+        "name": "i_dc_3",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41164": {
+        "name": "v_dc_3",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41165": {
+        "name": "p_dc_3",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41183": {
+        "name": "i_dc_4",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41184": {
+        "name": "v_dc_4",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41185": {
+        "name": "p_dc_4",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41203": {
+        "name": "i_dc_5",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41204": {
+        "name": "v_dc_5",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41205": {
+        "name": "p_dc_5",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41223": {
+        "name": "i_dc_6",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41224": {
+        "name": "v_dc_6",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41225": {
+        "name": "p_dc_6",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "41257": {
+        "name": "in_dca_1",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41265": {
+        "name": "in_dca_2",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41273": {
+        "name": "in_dca_3",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41281": {
+        "name": "in_dca_4",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41289": {
+        "name": "in_dca_5",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41297": {
+        "name": "in_dca_6",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41305": {
+        "name": "in_dca_7",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41313": {
+        "name": "in_dca_8",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41321": {
+        "name": "in_dca_9",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41329": {
+        "name": "in_dca_10",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41337": {
+        "name": "in_dca_11",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41345": {
+        "name": "in_dca_12",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41353": {
+        "name": "in_dca_13",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41361": {
+        "name": "in_dca_14",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41369": {
+        "name": "in_dca_15",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41377": {
+        "name": "in_dca_16",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41385": {
+        "name": "in_dca_17",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41393": {
+        "name": "in_dca_18",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41401": {
+        "name": "in_dca_19",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41409": {
+        "name": "in_dca_20",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41417": {
+        "name": "in_dca_21",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41425": {
+        "name": "in_dca_22",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41433": {
+        "name": "in_dca_23",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "41441": {
+        "name": "in_dca_24",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      }
+    }
+  },
+  "copro": {
+    "holding": {
+      "1": {
+        "name": "temp1",
+        "type": "float32",
+        "unit": "�C",
+        "decimal": "2",
+        "multiply": "1"
+      },
+      "3": {
+        "name": "temp2",
+        "type": "float32",
+        "unit": "�C",
+        "decimal": "2",
+        "multiply": "1"
+      },
+      "5": {
+        "name": "hm",
+        "type": "float32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "1"
+      },
+      "7": {
+        "name": "motion",
+        "type": "float32",
+        "unit": "",
+        "decimal": "0",
+        "multiply": "1"
+      },
+      "9": {
+        "name": "smoke",
+        "type": "int unsign16",
+        "unit": "",
+        "decimal": "0",
+        "multiply": "1"
+      }
+    }
+  },
+  "sun2000-50ktl": {
+    "holding": {
+      "32017": {
+        "name": "in_dca_1",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32019": {
+        "name": "in_dca_2",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32021": {
+        "name": "in_dca_3",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32023": {
+        "name": "in_dca_4",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32025": {
+        "name": "in_dca_5",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32027": {
+        "name": "in_dca_6",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32029": {
+        "name": "in_dca_7",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32031": {
+        "name": "in_dca_8",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32033": {
+        "name": "in_dca_9",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32035": {
+        "name": "in_dca_10",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32037": {
+        "name": "in_dca_11",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32039": {
+        "name": "in_dca_12",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32041": {
+        "name": "in_dca_13",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32043": {
+        "name": "in_dca_14",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32045": {
+        "name": "in_dca_15",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32047": {
+        "name": "in_dca_16",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32049": {
+        "name": "in_dca_17",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32051": {
+        "name": "in_dca_18",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32053": {
+        "name": "in_dca_19",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32055": {
+        "name": "in_dca_20",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32064": {
+        "name": "p_in",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "32084": {
+        "name": "pf_t",
+        "type": "int sign16",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "32085": {
+        "name": "f",
+        "type": "int sign16",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "32095": {
+        "name": "p_out",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "32118": {
+        "name": "e_p",
+        "type": "long unsign32",
+        "unit": "kWh",
+        "decimal": "3",
+        "multiply": "0.01"
+      },
+      "40120": {
+        "name": "p_max",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      }
+    }
+  },
+  "janitza": {
+    "holding": {
+      "814": {
+        "name": "v_an",
+        "type": "float32",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "1"
+      }
+    }
+  },
+  "BENY_BYHV_230SAC": {
+    "input": {
+      "100": {
+        "name": "p_t",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "101": {
+        "name": "q_t",
+        "type": "int sign16",
+        "unit": "kVar",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "102": {
+        "name": "v_avg",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "103": {
+        "name": "i_avg",
+        "type": "int sign16",
+        "unit": "A",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "104": {
+        "name": "soc",
+        "type": "int sign16",
+        "unit": "%",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "105": {
+        "name": "batt_temp_avg",
+        "type": "int sign16",
+        "unit": "°C",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "106": {
+        "name": "batt_temp_max",
+        "type": "int sign16",
+        "unit": "°C",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "107": {
+        "name": "cell_v_max",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "108": {
+        "name": "cell_v_min",
+        "type": "int sign16",
+        "unit": "V",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "111": {
+        "name": "status",
+        "type": "int sign16",
+        "unit": "",
+        "decimal": "3",
+        "multiply": "1"
+      },
+      "1038": {
+        "name": "dcac_fault_code_08",
+        "type": "int16 binary",
+        "unit": "",
+        "decimal": "0",
+        "multiply": "1",
+        "send_api": true,
+        "description": "PCS/DCAC fault word 08; System Resonance Fault is bit 5",
+        "bits": {
+          "0": {
+            "name": "inverter_phase_a_overvoltage",
+            "label": "Inverter Phase A Overvoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "1": {
+            "name": "inverter_phase_b_overvoltage",
+            "label": "Inverter Phase B Overvoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "2": {
+            "name": "inverter_phase_c_overvoltage",
+            "label": "Inverter Phase C Overvoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "3": {
+            "name": "grid_islanding",
+            "label": "Grid Islanding",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "5": {
+            "name": "system_resonance",
+            "label": "System Resonance",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "6": {
+            "name": "software_overvoltage_overcurrent",
+            "label": "Software Overvoltage/Overcurrent",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "8": {
+            "name": "module_dip_switch_address_mismatch",
+            "label": "Module DIP Switch Address Mismatch",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "9": {
+            "name": "inverter_phase_a_undervoltage",
+            "label": "Inverter Phase A Undervoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "10": {
+            "name": "inverter_phase_b_undervoltage",
+            "label": "Inverter Phase B Undervoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "11": {
+            "name": "inverter_phase_c_undervoltage",
+            "label": "Inverter Phase C Undervoltage",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "12": {
+            "name": "off_grid_no_sync_signal",
+            "label": "Off-grid No Synchronization Signal",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          },
+          "14": {
+            "name": "off_grid_short_circuit",
+            "label": "Off-grid Short Circuit",
+            "severity": "fault",
+            "active": 1,
+            "send_api": true
+          }
+        }
+      }
+    },
+    "holding": {
+      "105": {
+        "name": "p_max",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "365": {
+        "name": "p_max_dis",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      },
+      "366": {
+        "name": "p_max_cha",
+        "type": "int sign16",
+        "unit": "kW",
+        "decimal": "3",
+        "multiply": "0.1"
+      }
+    }
+  },
+  "lovato_dmg_9000": {
+    "holding": {
+      "2": {
+        "name": "v_an",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "4": {
+        "name": "v_bn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "6": {
+        "name": "v_cn",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "8": {
+        "name": "i_a",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "10": {
+        "name": "i_b",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "12": {
+        "name": "i_c",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "14": {
+        "name": "v_ab",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "16": {
+        "name": "v_bc",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "18": {
+        "name": "v_ca",
+        "type": "Long unsign32",
+        "unit": "V",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "20": {
+        "name": "p_a",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "22": {
+        "name": "p_b",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "24": {
+        "name": "p_c",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "26": {
+        "name": "q_a",
+        "type": "long sign32",
+        "unit": "kvar",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "28": {
+        "name": "q_b",
+        "type": "long sign32",
+        "unit": "kvar",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "30": {
+        "name": "q_c",
+        "type": "long sign32",
+        "unit": "kvar",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "32": {
+        "name": "s_a",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "34": {
+        "name": "s_b",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "36": {
+        "name": "s_c",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "38": {
+        "name": "pf_a",
+        "type": "long sign32",
+        "unit": "",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "40": {
+        "name": "pf_b",
+        "type": "long sign32",
+        "unit": "",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "42": {
+        "name": "pf_c",
+        "type": "long sign32",
+        "unit": "",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "50": {
+        "name": "f",
+        "type": "Long unsign32",
+        "unit": "Hz",
+        "decimal": "3",
+        "multiply": "0.001"
+      },
+      "56": {
+        "name": "i_avg",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "58": {
+        "name": "p_t",
+        "type": "long sign32",
+        "unit": "kW",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "60": {
+        "name": "q_t",
+        "type": "long sign32",
+        "unit": "kvar",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "62": {
+        "name": "s_t",
+        "type": "Long unsign32",
+        "unit": "kVA",
+        "decimal": "5",
+        "multiply": "0.00001"
+      },
+      "64": {
+        "name": "pf_t",
+        "type": "long sign32",
+        "unit": "",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "90": {
+        "name": "h_i_a",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "92": {
+        "name": "h_i_b",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "94": {
+        "name": "h_i_c",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "96": {
+        "name": "h_v_ab",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "98": {
+        "name": "h_v_bc",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "100": {
+        "name": "h_v_ca",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "108": {
+        "name": "i_n",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "148": {
+        "name": "imax_a",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "150": {
+        "name": "imax_b",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "152": {
+        "name": "imax_c",
+        "type": "Long unsign32",
+        "unit": "A",
+        "decimal": "4",
+        "multiply": "0.0001"
+      },
+      "220": {
+        "name": "h_i_n",
+        "type": "Long unsign32",
+        "unit": "%",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "6944": {
+        "name": "e_p",
+        "type": "long unsign64",
+        "unit": "kWh",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "6952": {
+        "name": "e_q",
+        "type": "long unsign64",
+        "unit": "kvarh",
+        "decimal": "2",
+        "multiply": "0.01"
+      },
+      "6960": {
+        "name": "e_s",
+        "type": "long unsign64",
+        "unit": "kVAh",
+        "decimal": "2",
+        "multiply": "0.01"
+      }
+    }
+  },
+  "Circutor_A-1500": {
+        "holding": {
+            "1": {
+                "name": "v_an",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "17": {
+                "name": "v_bn",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "33": {
+                "name": "v_cn",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "55": {
+                "name": "v_ab",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "57": {
+                "name": "v_bc",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "59": {
+                "name": "v_ca",
+                "type": "long sign32",
+                "unit": "V",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "3": {
+                "name": "i_a",
+                "type": "long sign32",
+                "unit": "A",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "19": {
+                "name": "i_b",
+                "type": "long sign32",
+                "unit": "A",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "35": {
+                "name": "i_c",
+                "type": "long sign32",
+                "unit": "A",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "51": {
+                "name": "i_n",
+                "type": "long sign32",
+                "unit": "A",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "65": {
+                "name": "i_avg",
+                "type": "long sign32",
+                "unit": "A",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "5": {
+                "name": "p_a",
+                "type": "long sign32",
+                "unit": "kW",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "21": {
+                "name": "p_b",
+                "type": "long sign32",
+                "unit": "kW",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "37": {
+                "name": "p_c",
+                "type": "long sign32",
+                "unit": "kW",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "67": {
+                "name": "p_t",
+                "type": "long sign32",
+                "unit": "kW",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "7": {
+                "name": "q_a",
+                "type": "long sign32",
+                "unit": "VAR",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "23": {
+                "name": "q_b",
+                "type": "long sign32",
+                "unit": "VAR",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "39": {
+                "name": "q_c",
+                "type": "long sign32",
+                "unit": "VAR",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "69": {
+                "name": "q_t",
+                "type": "long sign32",
+                "unit": "VAR",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "11": {
+                "name": "s_a",
+                "type": "long sign32",
+                "unit": "VA",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "27": {
+                "name": "s_b",
+                "type": "long sign32",
+                "unit": "VA",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "43": {
+                "name": "s_c",
+                "type": "long sign32",
+                "unit": "VA",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "73": {
+                "name": "s_t",
+                "type": "long sign32",
+                "unit": "VA",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "13": {
+                "name": "pf_a",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "29": {
+                "name": "pf_b",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "45": {
+                "name": "pf_c",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "75": {
+                "name": "pf_t",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "54": {
+                "name": "f",
+                "type": "int unsign16",
+                "unit": "Hz",
+                "decimal": "2",
+                "multiply": "0.001"
+            },
+            "79": {
+                "name": "h_v_ab",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "81": {
+                "name": "h_v_bc",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "83": {
+                "name": "h_v_ca",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "87": {
+                "name": "h_i_a",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "89": {
+                "name": "h_i_b",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "91": {
+                "name": "h_i_c",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "93": {
+                "name": "h_i_n",
+                "type": "long sign32",
+                "unit": "",
+                "decimal": "2",
+                "multiply": "0.01"
+            },
+            "1345": {
+                "name": "e_q",
+                "type": "long unsign32",
+                "unit": "VARh",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "1357": {
+                "name": "e_s",
+                "type": "long unsign32",
+                "unit": "kVA",
+                "decimal": "2",
+                "multiply": "1"
+            },
+            "1669": {
+                "name": "e_p",
+                "type": "long unsign32",
+                "unit": "kWh",
+                "decimal": "2",
+                "multiply": "1"
+            }
+        }
+    }
+}
