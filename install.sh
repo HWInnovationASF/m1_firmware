@@ -316,21 +316,55 @@ if [[ ! -f "$WEB_DEST/meow/userauth.json" && -f "$WEB_SOURCE/meow/userauth.json"
     "$WEB_SOURCE/meow/userauth.json" "$WEB_DEST/meow/userauth.json"
 fi
 
-if [[ ! -f "$WEB_DEST/meow/userauth.json" ]]; then
-  initial_password="${INITIAL_ADMIN_PASSWORD:-$(openssl rand -hex 8)}"
+auth_file="$WEB_DEST/meow/userauth.json"
+if [[ "${RESET_ADMINASEFA:-0}" == "1" && -z "${INITIAL_ADMIN_PASSWORD:-}" ]]; then
+  echo "RESET_ADMINASEFA=1 requires INITIAL_ADMIN_PASSWORD." >&2
+  exit 1
+fi
+if [[ ! -f "$auth_file" || -n "${INITIAL_ADMIN_PASSWORD:-}" ]]; then
+  initial_password="${INITIAL_ADMIN_PASSWORD:-$(openssl rand -hex 12)}"
   initial_auth="$(INITIAL_ADMIN_PASSWORD="$initial_password" php -r '
     $password=getenv("INITIAL_ADMIN_PASSWORD");
-    $users=[
-      "superadmin"=>["password"=>password_hash($password,PASSWORD_BCRYPT),"type"=>"superadmin"],
-      "admin"=>["password"=>password_hash($password,PASSWORD_BCRYPT),"type"=>"admin"]
-    ];
-    $encrypted=openssl_encrypt(base64_encode(json_encode($users,JSON_UNESCAPED_SLASHES)),"AES-128-CBC","inno2024");
+    if (!is_string($password) || $password === "" || strlen($password) > 72) {
+      fwrite(STDERR,"Initial password must contain 1 to 72 bytes.\n");
+      exit(1);
+    }
+    $path=$argv[1];
+    $legacy_iv=str_repeat(chr(0),16);
+    $users=[];
+    if (is_file($path)) {
+      $encoded=file_get_contents($path);
+      $cipher=is_string($encoded) ? base64_decode($encoded,true) : false;
+      $clear=$cipher === false ? false : openssl_decrypt($cipher,"AES-128-CBC","inno2024",0,$legacy_iv);
+      $json=is_string($clear) ? base64_decode($clear,true) : false;
+      $users=is_string($json) ? json_decode($json,true) : null;
+      if (!is_array($users) || !$users) {
+        fwrite(STDERR,"Cannot read existing M1 accounts; preserving original file.\n");
+        exit(1);
+      }
+      if (array_key_exists("adminasefa",$users) && getenv("RESET_ADMINASEFA") !== "1") exit(0);
+    } else {
+      foreach (["superadmin","admin"] as $role) {
+        $users[$role]=["password"=>password_hash($password,PASSWORD_BCRYPT),"type"=>$role];
+      }
+    }
+    $users["adminasefa"] ??= ["type"=>"admin"];
+    $users["adminasefa"]["password"]=password_hash($password,PASSWORD_BCRYPT);
+    $encrypted=openssl_encrypt(base64_encode(json_encode($users,JSON_UNESCAPED_SLASHES)),"AES-128-CBC","inno2024",0,$legacy_iv);
     if ($encrypted === false) exit(1);
     echo base64_encode($encrypted);
-  ')"
-  (umask 077; printf '%s' "$initial_auth" > "$WEB_DEST/meow/userauth.json")
-  echo "สร้างบัญชีเริ่มต้น superadmin/admin ด้วยรหัสผ่าน: $initial_password"
-  echo "โปรดเปลี่ยนรหัสผ่านหลังเข้าสู่ระบบครั้งแรก"
+  ' "$auth_file")"
+  if [[ -n "$initial_auth" ]]; then
+    auth_temp="$(mktemp "$WEB_DEST/meow/.userauth.XXXXXX")"
+    printf '%s' "$initial_auth" > "$auth_temp"
+    chown "www-data:$WEB_GROUP" "$auth_temp"
+    chmod 0660 "$auth_temp"
+    mv -fT -- "$auth_temp" "$auth_file"
+    echo "M1 admin account: adminasefa"
+    if [[ -z "${INITIAL_ADMIN_PASSWORD:-}" ]]; then
+      echo "Temporary password: $initial_password"
+    fi
+  fi
 fi
 chown "www-data:$WEB_GROUP" "$WEB_DEST/meow/userauth.json"
 chmod 0660 "$WEB_DEST/meow/userauth.json"
