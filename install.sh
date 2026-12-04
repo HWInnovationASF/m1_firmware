@@ -318,19 +318,26 @@ fi
 
 if [[ ! -f "$WEB_DEST/meow/userauth.json" ]]; then
   initial_password="${INITIAL_ADMIN_PASSWORD:-$(openssl rand -hex 8)}"
-  INITIAL_ADMIN_PASSWORD="$initial_password" php -r '
+  initial_auth="$(INITIAL_ADMIN_PASSWORD="$initial_password" php -r '
     $password=getenv("INITIAL_ADMIN_PASSWORD");
     $users=[
       "superadmin"=>["password"=>password_hash($password,PASSWORD_BCRYPT),"type"=>"superadmin"],
       "admin"=>["password"=>password_hash($password,PASSWORD_BCRYPT),"type"=>"admin"]
     ];
     $encrypted=openssl_encrypt(base64_encode(json_encode($users,JSON_UNESCAPED_SLASHES)),"AES-128-CBC","inno2024");
+    if ($encrypted === false) exit(1);
     echo base64_encode($encrypted);
-  ' > "$WEB_DEST/meow/userauth.json"
-  chmod 0660 "$WEB_DEST/meow/userauth.json"
+  ')"
+  (umask 077; printf '%s' "$initial_auth" > "$WEB_DEST/meow/userauth.json")
   echo "สร้างบัญชีเริ่มต้น superadmin/admin ด้วยรหัสผ่าน: $initial_password"
   echo "โปรดเปลี่ยนรหัสผ่านหลังเข้าสู่ระบบครั้งแรก"
 fi
+chown "www-data:$WEB_GROUP" "$WEB_DEST/meow/userauth.json"
+chmod 0660 "$WEB_DEST/meow/userauth.json"
+runuser -u www-data -- test -r "$WEB_DEST/meow/userauth.json" || {
+  echo "Apache cannot read the M1 user authentication file." >&2
+  exit 1
+}
 
 echo "==> Update Python application (preserve runtime data/config)"
 report_progress python
