@@ -439,6 +439,10 @@ if [[ -d "$HOME_DEST/python/VPN" ]]; then
 fi
 
 php -l "$WEB_DEST/meow/index.php" >/dev/null
+install -d -o root -g "$WEB_GROUP" -m 0750 /var/lib/m1-modbus
+if [[ ! -e /var/lib/m1-modbus/request.json ]]; then
+  install -o "$RUN_USER" -g "$WEB_GROUP" -m 0660 /dev/null /var/lib/m1-modbus/request.json
+fi
 python3 -m py_compile "$HOME_DEST/python/py_multi.py"
 
 report_progress services
